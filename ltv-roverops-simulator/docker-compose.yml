@@ -1,0 +1,15 @@
+services:
+  simulator:
+    build: .
+    image: ltv-roverops-simulator:latest
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./logs:/workspace/logs
+    command: ["./build/ltv-roverops-simulator", "--telemetry-log", "logs/telemetry.jsonl"]
+
+  telemetry-viewer:
+    image: ltv-roverops-simulator:latest
+    volumes:
+      - ./logs:/workspace/logs
+    command: ["python3", "ground/telemetry_viewer.py", "--file", "logs/telemetry.jsonl", "--follow", "--map", "--clear"]

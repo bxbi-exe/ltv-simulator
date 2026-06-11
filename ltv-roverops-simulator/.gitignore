@@ -1,0 +1,10 @@
+build*/
+out/
+*.user
+*.suo
+*.swp
+*.log
+*.jsonl
+logs/
+__pycache__/
+.pytest_cache/
